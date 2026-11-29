@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kupon Kasam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kupon Kasam">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#f2f3f8;--card:#fff;--sub:#eceef6;--tx:#0b1020;--mu:#6b7385;--ac:#6c4dff;--ac2:#2f6bff;--ln:rgba(0,0,0,.07);--sh:0 6px 18px rgba(20,20,60,.08);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#05070d;--card:#0f1830;--sub:#182446;--tx:#f2f4fb;--mu:#8e98b3;--ln:rgba(255,255,255,.09);--sh:0 6px 18px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#05070d;--card:#0f1830;--sub:#182446;--tx:#f2f4fb;--mu:#8e98b3;--ln:rgba(255,255,255,.09);--sh:0 6px 18px rgba(0,0,0,.45);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:20;padding:10px 18px 10px}
+h1{margin:0 0 10px;font-size:30px;letter-spacing:-.5px}
+#sb input{width:100%}
+.in,select.in,textarea.in{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;margin-bottom:10px;outline:none}
+.in:focus{border-color:var(--ac)}
+textarea.in{min-height:80px;resize:vertical}
+main{padding:6px 18px 20px}
+h3{margin:22px 0 12px;font-size:20px}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--sh);border:1px solid var(--ln)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{padding:14px;border-radius:18px}.stat b{display:block;font-size:28px;letter-spacing:-1px}.stat span{font-size:12px;color:var(--mu)}
+.hs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+.mini{flex:0 0 118px;padding:14px;border-radius:20px;cursor:pointer}.mini .t{font-weight:600;font-size:14px;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini .s{font-size:12px;color:var(--mu)}
+.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{padding:16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative}
+.cat .t{font-weight:700}.cat .s{font-size:12px;color:var(--mu)}
+.dots{position:absolute;top:8px;right:8px;border:0;background:none;color:var(--mu);font-size:22px;padding:6px 10px}
+.cp{padding:16px;margin-bottom:14px;cursor:pointer}.cp.dim{opacity:.6}
+.cp .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cp .br{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--mu)}
+.cp .ti{font-weight:700;font-size:17px}
+.cp .di{font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.code{display:flex;justify-content:space-between;align-items:center;width:100%;margin:12px 0 10px;padding:11px 14px;border-radius:12px;border:1.5px dashed var(--ac);background:var(--sub);color:var(--tx);font:600 15px ui-monospace,Menlo,monospace}
+.code i{font-style:normal;color:var(--ac)}
+.foot{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mu)}
+.foot .sp{flex:1}.red{color:#ff4d5e!important}.org{color:#ff9a3c!important}
+.tag{font-size:11px;font-weight:700;color:#1fb58f;background:rgba(31,181,143,.15);padding:2px 8px;border-radius:99px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+nav button span{font-size:22px;filter:grayscale(1);opacity:.7}nav button.on{color:var(--ac);font-weight:700}nav button.on span{filter:none;opacity:1}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:700 16px inherit;font-family:inherit;margin-top:6px}
+.btn.red{background:#ff4d5e;color:#fff!important}.btn.gr{background:#1fb58f}.btn.g{background:var(--sub);color:var(--tx)}
+.row{display:flex;gap:10px;margin:12px 0}.row .btn{margin:0}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:600 13px inherit;font-family:inherit}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.crumb{font-size:13px;color:var(--mu);margin-bottom:8px}.crumb a{color:var(--ac);cursor:pointer;font-weight:600}
+.empty{text-align:center;padding:36px 20px;color:var(--mu)}.empty b{display:block;color:var(--tx);font-size:18px;margin-bottom:6px}
+#modal{position:fixed;inset:0;z-index:50;display:none;background:rgba(0,0,0,.5);align-items:flex-end}
+.sheet{width:100%;max-height:88vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{margin:0 0 14px;font-size:20px}
+.lbl{font-size:13px;color:var(--mu);margin:8px 0 6px}
+.list .row2{display:block;width:100%;text-align:left;padding:14px;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--tx);font:inherit}
+.sw{display:flex;gap:12px;margin-bottom:6px}.sw i{width:32px;height:32px;border-radius:50%}.sw i.on{outline:3px solid var(--tx);outline-offset:2px}
+.ig{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.ig b{font-size:22px;text-align:center;padding:8px 0;border-radius:12px;background:var(--sub)}.ig b.on{background:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#det{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;display:none;padding:calc(10px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}
+.top2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.top2 button{border:0;background:none;color:var(--ac);font:600 17px inherit;font-family:inherit;padding:8px 0}
+.hero{background:linear-gradient(145deg,#0a1330,#2a1b7a 60%,#6c4dff);color:#fff;border-radius:28px;padding:24px;text-align:center;margin-bottom:14px}
+.hero .big{font-size:42px;font-weight:800;letter-spacing:-1px}
+.hero .code{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.55);color:#fff;font-size:18px}
+.info{padding:4px 16px;margin:14px 0}.info div{padding:12px 0;border-bottom:1px solid var(--ln)}.info div:last-child{border:0}.info small{display:block;color:var(--mu);font-size:12px}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-90px);transition:transform .3s;background:var(--card);border:1px solid var(--ln);box-shadow:var(--sh);padding:12px 18px;border-radius:99px;font-weight:600;font-size:14px;z-index:99;white-space:nowrap}
+#toast.on{transform:translate(-50%,0)}
+img.pic{width:100%;border-radius:18px;margin-top:6px}
+</style>
+</head>
+<body>
+<header><h1>Kupon Kasam</h1><div id="sb"><input id="q" class="in" type="search" placeholder="Kod, marka, kategori, indirim ara" autocomplete="off"></div></header>
+<main id="main"></main>
+<div id="det"></div>
+<nav>
+<button data-act="tab" data-t="home"><span>🏠</span>Ana Sayfa</button>
+<button data-act="tab" data-t="cats"><span>🗂️</span>Kategoriler</button>
+<button data-act="tab" data-t="cps"><span>🎟️</span>Kuponlar</button>
+<button data-act="tab" data-t="favs"><span>⭐</span>Favoriler</button>
+<button data-act="tab" data-t="set"><span>⚙️</span>Ayarlar</button>
+</nav>
+<div id="modal" data-act="closeM"></div>
+<div id="toast"></div>
+<script>
+const KEY='kk_v1';
+let S={cats:[],coupons:[],theme:'auto',seeded:false},V={tab:'home',cat:null,q:'',filter:'active',sort:'added',detail:null},F={},CF=null;
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const ICONS='🍔 🍕 ☕ 🛒 🛍️ 👕 👟 💻 📱 🎧 🎮 🎬 🎵 📺 🚗 🚌 ✈️ ⛽ 🎁 ❤️ ⭐ 🏠 🐾 📚 🎓 💊 🏋️ 🌿 🔧 ✂️ 🛏️ ✨ 💳 🎟️ 🏷️ 🌐 🔁 📦 📷 ⚡'.split(' ');
+const COLORS=['#6c4dff','#2f6bff','#00b8d9','#1fb58f','#ff7a45','#ff4d6d','#f5b700','#8a94a6'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const byId=(a,id)=>a.find(x=>x.id===id);
+const kids=p=>S.cats.filter(c=>(c.parent||null)===(p||null)).sort((a,b)=>a.order-b.order);
+const path=id=>{const c=byId(S.cats,id);return c?(c.parent?path(c.parent)+' › ':'')+c.name:''};
+const deep=id=>kids(id).reduce((a,c)=>a.concat(deep(c.id)),[id]);
+const cpOf=id=>{const ids=deep(id);return S.coupons.filter(c=>ids.includes(c.cat))};
+const day0=d=>{d=new Date(d);d.setHours(0,0,0,0);return d};
+const dl=c=>c.end?Math.round((day0(c.end+'T00:00')-day0(new Date()))/864e5):null;
+const act=c=>!c.used&&(dl(c)===null||dl(c)>=0);
+const soon=c=>act(c)&&dl(c)!==null&&dl(c)<=7;
+const disc=c=>c.type==='ship'?'Ücretsiz Kargo':(c.amount===''||c.amount==null)?'':c.type==='pct'?'%'+c.amount:c.type==='tl'?c.amount+' TL':String(c.amount);
+const exp=c=>{const d=dl(c);return d===null?'Süresiz':d<0?'Süresi doldu':d===0?'Bugün son gün':d===1?'Yarın son gün':d+' gün kaldı'};
+const ecl=c=>{const d=dl(c);return d!==null&&d<0?'red':d!==null&&d<=3?'org':''};
+const ttl=c=>c.title||c.code||'Adsız kupon';
+const fmtD=s=>new Date(s+'T00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+const match=(c,q)=>{const h=[c.code,c.title,c.brand,disc(c),c.desc,path(c.cat)].join(' ').toLocaleLowerCase('tr');return q.toLocaleLowerCase('tr').split(/\s+/).every(t=>h.includes(t))};
+const sorters={added:(a,b)=>b.created-a.created,end:(a,b)=>(a.end||'9999')<(b.end||'9999')?-1:1,disc:(a,b)=>(parseFloat(b.amount)||-1)-(parseFloat(a.amount)||-1),name:(a,b)=>ttl(a).localeCompare(ttl(b),'tr')};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Kaydedilemedi: depolama dolu veya kapalı')}}
+if(!S.seeded&&!S.cats.length){[['Yemek','🍔','#ff7a45'],['Giyim','👕','#ff4d6d'],['Yazılım','💻','#6c4dff'],['Elektronik','📱','#2f6bff'],['Alışveriş','🛍️','#00b8d9'],['Ulaşım','🚗','#1fb58f'],['Oyun','🎮','#8a63ff'],['Eğlence','🎬','#f5b700'],['Abonelik','🔁','#3d5afe'],['Diğer','📦','#8a94a6']].forEach((d,i)=>S.cats.push({id:uid(),name:d[0],icon:d[1],color:d[2],parent:null,order:i}));S.seeded=true;save()}
+function theme(){S.theme==='auto'?document.documentElement.removeAttribute('data-theme'):document.documentElement.dataset.theme=S.theme}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+async function copy(t,msg){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+if(!ok){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
+toast(ok?(msg||'Kupon kodu kopyalandı!'):'Kopyalanamadı')}
+/* ---------- görünümler ---------- */
+const card=c=>`<div class="card cp ${c.used?'dim':''}" data-act="open" data-id="${c.id}"><div class="top"><div><div class="br">${esc((c.brand||'').toLocaleUpperCase('tr'))}</div><div class="ti">${esc(ttl(c))}</div></div><div class="di">${esc(disc(c))}</div></div>${c.code?`<button class="code" data-act="copy" data-code="${esc(c.code)}"><span>${esc(c.code)}</span><i>⧉</i></button>`:''}<div class="foot"><span class="${ecl(c)}">🕒 ${exp(c)}</span><span class="sp"></span>${c.used?'<span class="tag">Kullanıldı</span>':''}${c.fav?'<span>⭐</span>':''}</div></div>`;
+const list=a=>a.map(card).join('');
+const catCard=c=>{const n=cpOf(c.id).length,k=kids(c.id).length;return `<div class="card cat" data-act="gocat" data-id="${c.id}"><button class="dots" data-act="catmenu" data-id="${c.id}">⋯</button><div class="ic" style="background:${c.color}">${c.icon}</div><div><div class="t">${esc(c.name)}</div><div class="s">${k} alt kategori · ${n} kupon</div></div></div>`};
+const empty=(t,s)=>`<div class="empty"><b>${t}</b>${s}</div>`;
+function home(){const A=S.coupons,sn=A.filter(soon).sort(sorters.end),rc=[...A].sort(sorters.added).slice(0,5);
+return `<div class="stats"><div class="card stat"><b>${A.length}</b><span>Toplam</span></div><div class="card stat"><b>${A.filter(act).length}</b><span>Aktif</span></div><div class="card stat"><b>${sn.length}</b><span>Süresi yaklaşan</span></div></div>
+${A.length?'':'<div class="card" style="margin-top:16px">'+empty('Henüz kuponun yok','Sağ alttaki Kuponlar sekmesinden ya da bir kategoriden ilk kuponunu ekle.')+'<div style="padding:0 20px 20px"><button class="btn" data-act="addcp">Kupon ekle</button></div></div>'}
+<h3>Kategoriler</h3><div class="hs">${kids(null).map(c=>`<div class="card mini" data-act="gocat" data-id="${c.id}"><div class="ic" style="background:${c.color}">${c.icon}</div><div class="t">${esc(c.name)}</div><div class="s">${cpOf(c.id).length} kupon</div></div>`).join('')}</div>
+${sn.length?'<h3>Süresi yakında bitecek</h3>'+list(sn.slice(0,5)):''}${rc.length?'<h3>Son eklenenler</h3>'+list(rc):''}`}
+function cats(){const id=V.cat,cur=id&&byId(S.cats,id);if(id&&!cur)V.cat=null;
+let cr=[];for(let c=cur;c;c=c.parent&&byId(S.cats,c.parent))cr.unshift(c);
+const crumb=`<div class="crumb"><a data-act="gocat" data-id="">Kategoriler</a>${cr.map(c=>' › <a data-act="gocat" data-id="'+c.id+'">'+esc(c.name)+'</a>').join('')}</div>`;
+const ks=kids(cur?cur.id:null),cs=cur?S.coupons.filter(c=>c.cat===cur.id).sort(sorters.added):[];
+return crumb+`<div class="row"><button class="btn g" data-act="addcat" data-parent="${cur?cur.id:''}">＋ ${cur?'Alt kategori':'Kategori'}</button>${cur?'<button class="btn" data-act="addcp" data-cat="'+cur.id+'">＋ Kupon</button>':''}</div>`+
+(ks.length?`<div class="grid">${ks.map(catCard).join('')}</div>`:'')+(cs.length?'<h3>Kuponlar</h3>'+list(cs):'')+(!ks.length&&!cs.length?empty('Burası boş','Alt kategori veya kupon ekleyerek başla.'):'')}
+function cps(){const F2=[['active','Aktif'],['used','Kullanılan'],['expired','Süresi Dolan'],['all','Tümü']],ok={active:act,used:c=>c.used,expired:c=>!c.used&&dl(c)!==null&&dl(c)<0,all:()=>true}[V.filter];
+const a=S.coupons.filter(ok).sort(sorters[V.sort]);
+return `<div class="chips">${F2.map(f=>`<button class="chip ${V.filter===f[0]?'on':''}" data-act="filter" data-v="${f[0]}">${f[1]}</button>`).join('')}</div><div class="row"><select class="in" style="margin:0" data-act="sort">${[['added','Eklenme tarihi'],['end','Son kullanma tarihi'],['disc','İndirim miktarı'],['name','İsim']].map(s=>`<option value="${s[0]}" ${V.sort===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select><button class="btn" style="width:auto;padding:0 18px" data-act="addcp">＋</button></div>${a.length?list(a):empty('Kupon yok','Bu filtrede gösterilecek kupon bulunmuyor.')}`}
+function favs(){const a=S.coupons.filter(c=>c.fav);return a.length?list(a):empty('Favori yok','Bir kuponun detayında ⭐ simgesine dokunarak favorilere ekle.')}
+function sets(){return `<div class="lbl">Tema</div><div class="chips">${[['auto','Sistem'],['light','Açık'],['dark','Koyu']].map(t=>`<button class="chip ${S.theme===t[0]?'on':''}" data-act="theme" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>
+<h3>Veri</h3><div class="card list"><button class="row2" data-act="backup">💾 Yedek al (kopyala)</button><button class="row2" data-act="restore">📥 Yedekten geri yükle</button><button class="row2 red" data-act="wipe">🗑️ Tüm verileri sil</button></div>
+<p style="color:var(--mu);font-size:13px">${S.coupons.length} kupon · ${S.cats.length} kategori. Veriler yalnızca bu cihazda, tarayıcı depolamasında saklanır. Düzenli olarak yedek alıp Notlar uygulamasına yapıştırmanı öneririm.</p>
+<h3>Hakkında</h3><p style="color:var(--mu);font-size:14px">Kupon Kasam kişisel kullanım içindir: hesap, sunucu ve reklam yok. Ana ekrana ekle: Safari Paylaş menüsü › Ana Ekrana Ekle.</p>`}
+function results(q){const cs=S.cats.filter(c=>c.name.toLocaleLowerCase('tr').includes(q.toLocaleLowerCase('tr'))),a=S.coupons.filter(c=>match(c,q)).sort(sorters.added);
+return (cs.length?'<h3>Kategoriler</h3><div class="grid">'+cs.map(catCard).join('')+'</div>':'')+(a.length?`<h3>Kuponlar (${a.length})</h3>`+list(a):'')+(!cs.length&&!a.length?empty('Sonuç bulunamadı','Aramana uyan kupon veya kategori yok.'):'')}
+function render(){const q=V.q.trim();$('#main').innerHTML=q?results(q):({home,cats,cps,favs,set:sets})[V.tab]();
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));$('#sb').style.display=V.tab==='set'?'none':'';renderDetail()}
+function renderDetail(){const d=$('#det'),c=V.detail&&byId(S.coupons,V.detail);if(!c){d.style.display='none';d.innerHTML='';V.detail=null;document.body.style.overflow='';return}
+const st=d.scrollTop;document.body.style.overflow='hidden';d.style.display='block';
+const rows=[['Kategori',c.cat&&path(c.cat)],['Minimum sepet tutarı',c.min&&c.min+' TL'],['Maksimum indirim',c.max&&c.max+' TL'],['Başlangıç',c.start&&fmtD(c.start)],['Son kullanma',c.end&&fmtD(c.end)],['Açıklama',c.desc],['Kullanım şartları',c.terms]].filter(r=>r[1]);
+d.innerHTML=`<div class="top2"><button data-act="back">‹ Geri</button><button data-act="fav" data-id="${c.id}" style="font-size:24px">${c.fav?'⭐':'☆'}</button></div>
+<div class="hero"><div style="opacity:.7;font-size:12px;letter-spacing:1px;font-weight:700">${esc((c.brand||'').toLocaleUpperCase('tr'))}</div><div style="font-size:21px;font-weight:700;margin:6px 0">${esc(ttl(c))}</div><div class="big">${esc(disc(c))}</div>${c.code?`<button class="code" style="margin-top:14px" data-act="copy" data-code="${esc(c.code)}"><span>${esc(c.code)}</span><i style="color:#fff">⧉</i></button><div style="opacity:.6;font-size:12px">Kopyalamak için dokun</div>`:''}<div style="margin-top:12px;font-size:13px;font-weight:600">${c.used?'✓ Kullanıldı':'🕒 '+exp(c)}</div></div>
+<button class="btn ${c.used?'g':'gr'}" data-act="used" data-id="${c.id}">${c.used?'Tekrar aktif et':'Kullanıldı olarak işaretle'}</button>
+<div class="card info">${rows.map(r=>`<div><small>${r[0]}</small>${esc(r[1])}</div>`).join('')}</div>${c.img?`<img class="pic" src="${c.img}" alt="">`:''}
+<div class="row"><button class="btn g" data-act="editcp" data-id="${c.id}">Düzenle</button><button class="btn g" data-act="dup" data-id="${c.id}">Çoğalt</button></div>
+<div class="row"><button class="btn g" data-act="movecp" data-id="${c.id}">Taşı</button><button class="btn g" data-act="share" data-id="${c.id}">Paylaş</button></div>
+<button class="btn red" data-act="delcp" data-id="${c.id}">Sil</button>`;d.scrollTop=st}
+/* ---------- sheet'ler ---------- */
+function sheet(t,b){const m=$('#modal');m.style.display='flex';m.innerHTML=`<div class="sheet"><h2>${t}</h2>${b}</div>`}
+function closeM(){$('#modal').style.display='none';$('#modal').innerHTML=''}
+function confirmM(msg,fn,label){CF=fn;sheet('Emin misin?',`<p style="color:var(--mu)">${msg}</p><button class="btn red" data-act="yes">${label||'Sil'}</button><button class="btn g" data-act="closeM" style="margin-top:10px">Vazgeç</button>`)}
+function opts(ex,sel,root){let o=`<option value="">${root}</option>`;const w=(p,d)=>kids(p).forEach(c=>{if(ex.includes(c.id))return;o+=`<option value="${c.id}" ${c.id===sel?'selected':''}>${'\u00A0\u00A0'.repeat(d)}${esc(c.name)}</option>`;w(c.id,d+1)});w(null,0);return o}
+function catForm(id,parent){const c=id?byId(S.cats,id):null;F={icon:c?c.icon:ICONS[0],color:c?c.color:COLORS[0]};
+sheet(c?'Kategoriyi düzenle':parent?'Yeni alt kategori':'Yeni kategori',`<input id="cn" class="in" placeholder="Kategori adı" value="${esc(c?c.name:'')}"><div class="lbl">Renk</div><div class="sw">${COLORS.map(x=>`<i data-act="pick" data-k="color" data-v="${x}" style="background:${x}" class="${x===F.color?'on':''}"></i>`).join('')}</div><div class="lbl">İkon</div><div class="ig">${ICONS.map(x=>`<b data-act="pick" data-k="icon" data-v="${x}" class="${x===F.icon?'on':''}">${x}</b>`).join('')}</div><button class="btn" style="margin-top:14px" data-act="savecat" data-id="${id||''}" data-parent="${parent||''}">Kaydet</button>`)}
+function cpForm(id,cat){const c=id?byId(S.coupons,id):{type:'tl',cat:cat||null};F={img:c.img||null};const v=k=>esc(c[k]==null?'':c[k]);
+sheet(id?'Kuponu düzenle':'Yeni kupon',`<input id="f_code" class="in" placeholder="Kupon kodu" value="${v('code')}" autocapitalize="characters" autocomplete="off"><input id="f_title" class="in" placeholder="Başlık" value="${v('title')}"><input id="f_brand" class="in" placeholder="Marka / platform" value="${v('brand')}">
+<div class="two"><select id="f_type" class="in">${[['tl','TL'],['pct','Yüzde (%)'],['ship','Ücretsiz kargo'],['other','Diğer']].map(t=>`<option value="${t[0]}" ${c.type===t[0]?'selected':''}>${t[1]}</option>`).join('')}</select><input id="f_amount" class="in" inputmode="decimal" placeholder="İndirim miktarı" value="${v('amount')}"></div>
+<div class="two"><input id="f_min" class="in" inputmode="decimal" placeholder="Min. sepet (TL)" value="${v('min')}"><input id="f_max" class="in" inputmode="decimal" placeholder="Maks. indirim (TL)" value="${v('max')}"></div>
+<div class="two"><div><div class="lbl">Başlangıç</div><input id="f_start" class="in" type="date" value="${v('start')}"></div><div><div class="lbl">Son kullanma</div><input id="f_end" class="in" type="date" value="${v('end')}"></div></div>
+<textarea id="f_desc" class="in" placeholder="Açıklama">${v('desc')}</textarea><textarea id="f_terms" class="in" placeholder="Kullanım şartları">${v('terms')}</textarea>
+<div class="lbl">Kategori</div><select id="f_cat" class="in">${opts([],c.cat,'Kategorisiz')}</select><div class="lbl">Görsel / ekran görüntüsü</div><input id="f_img" class="in" type="file" accept="image/*"><div id="prev">${F.img?`<img class="pic" src="${F.img}" alt="">`:''}</div>
+<button class="btn" style="margin-top:10px" data-act="savecp" data-id="${id||''}">Kaydet</button>`)}
+function moveSheet(kind,id){const item=byId(kind==='cat'?S.cats:S.coupons,id),ex=kind==='cat'?deep(id):[];
+sheet('Taşı',`<select id="mv" class="in">${opts(ex,kind==='cat'?item.parent:item.cat,kind==='cat'?'Ana düzey':'Kategorisiz')}</select><button class="btn" data-act="domove" data-kind="${kind}" data-id="${id}">Taşı</button>`)}
+function sib(id){const c=byId(S.cats,id);return kids(c.parent)}
+/* ---------- olaylar ---------- */
+const H={
+tab(el){V.tab=el.dataset.t;V.q='';$('#q').value='';V.detail=null;render();scrollTo(0,0)},
+open(el){V.detail=el.dataset.id;render();$('#det').scrollTop=0},back(){V.detail=null;render()},
+copy(el){copy(el.dataset.code)},
+gocat(el){V.cat=el.dataset.id||null;V.tab='cats';V.q='';$('#q').value='';render();scrollTo(0,0)},
+filter(el){V.filter=el.dataset.v;render()},sort(el){V.sort=el.value;render()},
+theme(el){S.theme=el.dataset.v;save();theme();render()},
+addcat(el){catForm(null,el.dataset.parent)},
+addcp(el){cpForm(null,el.dataset.cat)},
+catmenu(el){const id=el.dataset.id,c=byId(S.cats,id);sheet(esc(c.name),`<div class="list">${[['editcat','✏️ Düzenle'],['movecat','📁 Taşı'],['up','⬆️ Yukarı al'],['down','⬇️ Aşağı al'],['delcat','🗑️ Sil','red']].map(a=>`<button class="row2 ${a[2]||''}" data-act="${a[0]}" data-id="${id}">${a[1]}</button>`).join('')}</div>`)},
+editcat(el){catForm(el.dataset.id,null)},movecat(el){moveSheet('cat',el.dataset.id)},
+up(el){const s=sib(el.dataset.id);s.forEach((c,i)=>c.order=i);const i=s.findIndex(c=>c.id===el.dataset.id);if(i>0){s[i].order=i-1;s[i-1].order=i}save();closeM();render()},
+down(el){const s=sib(el.dataset.id);s.forEach((c,i)=>c.order=i);const i=s.findIndex(c=>c.id===el.dataset.id);if(i<s.length-1){s[i].order=i+1;s[i+1].order=i}save();closeM();render()},
+delcat(el){const id=el.dataset.id;confirmM('Kategori, tüm alt kategorileri ve içindeki kuponlar silinecek.',()=>{const ids=deep(id);S.coupons=S.coupons.filter(c=>!ids.includes(c.cat));S.cats=S.cats.filter(c=>!ids.includes(c.id));if(V.cat&&!byId(S.cats,V.cat))V.cat=null;save();render()})},
+pick(el){F[el.dataset.k]=el.dataset.v;document.querySelectorAll('[data-k="'+el.dataset.k+'"]').forEach(x=>x.classList.toggle('on',x===el))},
+savecat(el){const n=$('#cn').value.trim();if(!n){toast('Kategori adı gir');return}const id=el.dataset.id;
+if(id){Object.assign(byId(S.cats,id),{name:n,icon:F.icon,color:F.color})}else S.cats.push({id:uid(),name:n,icon:F.icon,color:F.color,parent:el.dataset.parent||null,order:Date.now()});save();closeM();render()},
+savecp(el){const g=k=>$('#f_'+k).value.trim();if(!g('code')&&!g('title')){toast('Kupon kodu veya başlık gir');return}
+const o={code:g('code'),title:g('title'),brand:g('brand'),type:$('#f_type').value,amount:g('amount').replace(',','.'),min:g('min').replace(',','.'),max:g('max').replace(',','.'),start:g('start'),end:g('end'),desc:g('desc'),terms:g('terms'),cat:$('#f_cat').value||null,img:F.img||null},id=el.dataset.id;
+if(id)Object.assign(byId(S.coupons,id),o);else S.coupons.push(Object.assign({id:uid(),fav:false,used:false,created:Date.now()},o));save();closeM();render()},
+editcp(el){cpForm(el.dataset.id)},
+fav(el){const c=byId(S.coupons,el.dataset.id);c.fav=!c.fav;save();render()},
+used(el){const c=byId(S.coupons,el.dataset.id);c.used=!c.used;save();render();toast(c.used?'Kullanıldı olarak işaretlendi':'Kupon tekrar aktif')},
+dup(el){const c=byId(S.coupons,el.dataset.id);S.coupons.push(Object.assign({},c,{id:uid(),title:c.title?c.title+' (Kopya)':'',created:Date.now(),used:false}));save();render();toast('Kupon çoğaltıldı')},
+movecp(el){moveSheet('cp',el.dataset.id)},
+domove(el){const v=$('#mv').value||null,id=el.dataset.id;if(el.dataset.kind==='cat')byId(S.cats,id).parent=v;else byId(S.coupons,id).cat=v;save();closeM();render()},
+share(el){const c=byId(S.coupons,el.dataset.id),t=[ttl(c),c.brand&&'Marka: '+c.brand,disc(c)&&'İndirim: '+disc(c),c.code&&'Kod: '+c.code,c.end&&'Son kullanma: '+fmtD(c.end),c.terms&&'Şartlar: '+c.terms].filter(Boolean).join('\n');
+if(navigator.share)navigator.share({text:t}).catch(()=>{});else copy(t,'Kupon bilgisi kopyalandı')},
+delcp(el){const id=el.dataset.id;confirmM('Bu kupon silinecek.',()=>{S.coupons=S.coupons.filter(c=>c.id!==id);V.detail=null;save();render()})},
+yes(){const f=CF;CF=null;closeM();f&&f()},
+closeM(el,id,e){if(e.target===el)closeM()},
+backup(){sheet('Yedek',`<p style="color:var(--mu);font-size:14px">Kopyala ve Notlar gibi bir yere yapıştırıp sakla.</p><textarea id="bk" class="in" readonly style="min-height:140px;font:12px ui-monospace,monospace">${esc(JSON.stringify({v:1,cats:S.cats,coupons:S.coupons}))}</textarea><button class="btn" data-act="cpbk">Yedeği kopyala</button>`)},
+cpbk(){copy($('#bk').value,'Yedek kopyalandı')},
+restore(){sheet('Geri yükle',`<p style="color:var(--mu);font-size:14px">Yedeği buraya yapıştır. Mevcut veriler silinip yedektekiler yüklenir.</p><textarea id="rs" class="in" style="min-height:140px" placeholder="Yedek metni"></textarea><button class="btn" data-act="dorestore">Yükle</button>`)},
+dorestore(){try{const d=JSON.parse($('#rs').value);if(!Array.isArray(d.cats)||!Array.isArray(d.coupons))throw 0;S.cats=d.cats;S.coupons=d.coupons;S.seeded=true;V.cat=null;V.detail=null;save();closeM();render();toast(d.coupons.length+' kupon yüklendi')}catch(e){toast('Geçersiz yedek, veriye dokunulmadı')}},
+wipe(){confirmM('Tüm kuponlar ve kategoriler kalıcı olarak silinecek.',()=>{S.cats=[];S.coupons=[];S.seeded=true;V.cat=null;save();render()},'Hepsini sil')}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.tagName==='SELECT')return;const f=H[el.dataset.act];if(f)f(el,el.dataset.id,e)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.act==='sort')H.sort(t);
+if(t.id==='f_img'&&t.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);F.img=cv.toDataURL('image/jpeg',.7);$('#prev').innerHTML='<img class="pic" src="'+F.img+'" alt="">'};im.src=r.result};r.readAsDataURL(t.files[0])}});
+$('#q').addEventListener('input',e=>{V.q=e.target.value;render()});
+theme();render();
+</script>
+</body>
+</html>
